@@ -8,6 +8,7 @@ public class WeaponSway : MonoBehaviour
     [Header("Weapon Movement")]
     [SerializeField] private float swayDistance = 0.02f;
     [SerializeField] private float swayFrequency = 8f;
+    [SerializeField, Min(0.01f)] private float referenceSpeed = 20f;
     [SerializeField] private float returnSpeed = 8f;
 
     private Vector3 startingPosition;
@@ -24,7 +25,6 @@ public class WeaponSway : MonoBehaviour
 
         if (playerController == null)
         {
-            Debug.LogWarning("Weapon sway needs a Character Controller on the player or assigned in the Inspector.", this);
             enabled = false;
         }
     }
@@ -37,8 +37,9 @@ public class WeaponSway : MonoBehaviour
 
         if (playerController.isGrounded && horizontalVelocity.sqrMagnitude > 0.01f)
         {
-            // A triangle wave travels at a steady speed and reverses at each end.
-            swayTimer += Time.deltaTime * swayFrequency * 2f / Mathf.PI;
+            // The rhythm matches swayFrequency at referenceSpeed and scales with actual speed.
+            float speedMultiplier = horizontalVelocity.magnitude / Mathf.Max(referenceSpeed, 0.01f);
+            swayTimer += Time.deltaTime * swayFrequency * speedMultiplier * 2f / Mathf.PI;
             float sway = Mathf.PingPong(swayTimer + 1f, 2f) - 1f;
             targetPosition.x += sway * swayDistance;
             transform.localPosition = targetPosition;

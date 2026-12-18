@@ -15,17 +15,23 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private float bobHeight = 0.04f;
     [SerializeField] private float bobReturnSpeed = 8f;
 
+    [Header("Slide Camera")]
+    [SerializeField, Min(0f)] private float slideCameraDrop = 0.6f;
+    [SerializeField, Min(0.01f)] private float slideCameraSpeed = 10f;
+
     private float cameraPitch;
     private CharacterController characterController;
+    private PlayerSlide playerSlide;
     private Vector3 cameraStartPosition;
     private float bobTimer;
+    private float currentSlideDrop;
 
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
+        playerSlide = GetComponent<PlayerSlide>();
         if (playerCamera == null || characterController == null)
         {
-            Debug.LogWarning("No camera", this);
             return;
         }
 
@@ -40,6 +46,11 @@ public class PlayerLook : MonoBehaviour
         horizontalVelocity.y = 0f;
         Vector3 targetPosition = cameraStartPosition;
 
+        bool sliding = playerSlide != null && playerSlide.isActiveAndEnabled && playerSlide.IsSliding;
+        float targetSlideDrop = sliding ? slideCameraDrop : 0f;
+        float previousSlideDrop = currentSlideDrop;
+        currentSlideDrop = Mathf.MoveTowards(currentSlideDrop, targetSlideDrop, slideCameraSpeed * Time.deltaTime);
+
         if (characterController.isGrounded && horizontalVelocity.sqrMagnitude > 0.01f)
         {
             bobTimer += Time.deltaTime * bobFrequency;
@@ -51,21 +62,12 @@ public class PlayerLook : MonoBehaviour
         }
 
         playerCamera.localPosition = Vector3.Lerp(
-            playerCamera.localPosition, targetPosition, bobReturnSpeed * Time.deltaTime);
+            playerCamera.localPosition + Vector3.up * previousSlideDrop,
+            targetPosition, bobReturnSpeed * Time.deltaTime) - Vector3.up * currentSlideDrop;
     }
 
     public void HandleLook(Keyboard keyboard, Mouse mouse)
     {
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-        else if (mouse != null && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
-        {
-            LockCursor();
-        }
-
         if (Cursor.lockState == CursorLockMode.Locked)
         {
             Look(mouse);
@@ -76,7 +78,6 @@ public class PlayerLook : MonoBehaviour
     {
         if (mouse == null || playerCamera == null)
         {
-            Debug.LogWarning("no mouse or camera");
             return;
         }
 
@@ -86,9 +87,4 @@ public class PlayerLook : MonoBehaviour
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
-    public void LockCursor()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
 }

@@ -13,6 +13,11 @@ public class PlayerDash : MonoBehaviour
 
     public bool IsDashing => dashTimeRemaining > 0f;
 
+    public void CancelDash()
+    {
+        dashTimeRemaining = 0f;
+    }
+
     public void TryStartDash(Keyboard keyboard, Vector2 input, Vector3 targetVelocity, Vector3 forward, ref Vector3 horizontalVelocity)
     {
         if (keyboard != null && Cursor.lockState == CursorLockMode.Locked && keyboard.leftShiftKey.wasPressedThisFrame && Time.time >= nextDashTime && dashTimeRemaining <= 0f)

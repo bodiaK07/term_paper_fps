@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5033651659638635289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b386ebecdebfd48acbd5b73e678a60ef, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: Assembly-CSharp::SequenceNode
+  GenUniqueId: f71144a90a99153c986ffb810189c7da
+  Position: {x: 387.70004, y: 277.30002}
+  Children:
+  - {fileID: -2702852123108288268}
+  - {fileID: 4060114073804870798}
+--- !u!114 &-2702852123108288268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e710143390ada472cbe3eb1d2e672ef8, type: 3}
+  m_Name: EnemyCanAttackNode
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCanAttackNode
+  GenUniqueId: cddc350007c27b8e79ded6e24351dc02
+  Position: {x: 284.70007, y: 405.30005}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4942b6595e2a3481a9d1a087badfd06c, type: 3}
+  m_Name: EnemyBehaviour
+  m_EditorClassIdentifier: Assembly-CSharp::BehaviourTree
+  RootNode: {fileID: 1619135896710355784}
+  TreeState: 0
+  Nodes:
+  - {fileID: 1619135896710355784}
+  - {fileID: 7670117065768474185}
+  - {fileID: 5566399229967629730}
+  - {fileID: -5033651659638635289}
+  - {fileID: -2702852123108288268}
+  - {fileID: 4060114073804870798}
+--- !u!114 &1619135896710355784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be7c26ee8b1124ad18e54145d9a76f35, type: 3}
+  m_Name: RootNode
+  m_EditorClassIdentifier: Assembly-CSharp::RootNode
+  GenUniqueId: 9ce6145babff13d7a89447192221ea4b
+  Position: {x: 301, y: 55.28}
+  Child: {fileID: 7670117065768474185}
+--- !u!114 &4060114073804870798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddaa18c5dda294d5eb2139e69b897c26, type: 3}
+  m_Name: EnemyAttackNode
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackNode
+  GenUniqueId: f9c60f116974c974aa9addb65b06b0f9
+  Position: {x: 489.30005, y: 405}
+--- !u!114 &5566399229967629730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19cd394b892c875c59b4715e3f46ed97, type: 3}
+  m_Name: EnemyPositionNode
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPositionNode
+  GenUniqueId: 52880883bcf7d5f70bed4c01d9c5fce0
+  Position: {x: 116.549995, y: 275.55}
+--- !u!114 &7670117065768474185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d08438357ec2ce05c8c8aff0c3889858, type: 3}
+  m_Name: SwitchNode
+  m_EditorClassIdentifier: Assembly-CSharp::SwitchNode
+  GenUniqueId: 92eb7692ce112773cba6ef3481b9cc41
+  Position: {x: 301.15002, y: 150.00003}
+  Children:
+  - {fileID: 5566399229967629730}
+  - {fileID: -5033651659638635289}

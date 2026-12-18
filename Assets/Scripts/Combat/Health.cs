@@ -15,7 +15,6 @@ public class Health : MonoBehaviour
     {
         if (maxHealth <= 0f)
         {
-            Debug.LogWarning("Max health must be more than zero", this);
             maxHealth = 1f;
         }
 
@@ -26,7 +25,6 @@ public class Health : MonoBehaviour
     {
         if (damage <= 0f)
         {
-            Debug.LogWarning("Damage must be greater than zero.", this);
             return;
         }
 
